@@ -476,6 +476,7 @@ go vet ./...
 ## 文档
 
 - [部署与运维](docs/DEPLOYMENT.md)
+- [按角色操作手册](docs/OPERATIONS.md)
 - [安全说明](docs/SECURITY.md)
 - [HTTP API](docs/API.md)
 - [方案与实现对照](docs/DESIGN.md)
