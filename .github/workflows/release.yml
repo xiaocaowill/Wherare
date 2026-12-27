@@ -1,0 +1,56 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Test
+        run: go test ./...
+      - name: Build release binaries
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          version="${GITHUB_REF_NAME#v}"
+          ldflags="-s -w -X wherare/internal/buildinfo.Version=${version} -X wherare/internal/buildinfo.Commit=${GITHUB_SHA} -X wherare/internal/buildinfo.Date=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          for target in linux/amd64 linux/arm64 windows/amd64 windows/arm64 darwin/amd64 darwin/arm64; do
+            os="${target%/*}"
+            arch="${target#*/}"
+            output="dist/wherare-${os}-${arch}"
+            if [ "${os}" = "windows" ]; then
+              output="${output}.exe"
+            fi
+            echo "building ${os}/${arch} -> ${output}"
+            CGO_ENABLED=0 GOOS="${os}" GOARCH="${arch}" \
+              go build -trimpath -ldflags "${ldflags}" -o "${output}" ./cmd/wherare
+          done
+          (cd dist && sha256sum wherare-* > SHA256SUMS)
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          prerelease=""
+          if [[ "${GITHUB_REF_NAME}" == *-* ]]; then
+            prerelease="--prerelease"
+          fi
+          gh release create "${GITHUB_REF_NAME}" \
+            dist/wherare-* dist/SHA256SUMS \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "Wherare ${GITHUB_REF_NAME}" \
+            --generate-notes \
+            ${prerelease}

@@ -2,7 +2,7 @@ package buildinfo
 
 // These variables are intended to be overridden at build time with -ldflags.
 var (
-	Version = "0.1.0-dev"
+	Version = "0.1.0"
 	Commit  = "unknown"
 	Date    = "unknown"
 )

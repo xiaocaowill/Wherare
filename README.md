@@ -4,7 +4,7 @@ Wherare 是一个便于社团内同步开发进度、工作安排的小工具：
 
 项目以一个 Go 可执行文件同时提供 `server` 与客户端子命令，支持 Linux 和 Windows（macOS 可编译，但不作为一等支持目标）。
 
-> 当前版本为 `0.1.0-dev`。已实现账号、会话、邀请、角色、TLS 指纹加入、GitHub 全分支提交同步、工作项、审计、备份恢复和 HTTP API；这是可运行的 MVP，而不是最终形态。
+> 当前版本为 `0.1.0`。已实现账号、会话、邀请、角色、TLS 指纹加入、GitHub 全分支提交同步、工作项、审计、备份恢复和 HTTP API；这是可运行的 MVP，而不是最终形态。
 
 ## 功能概览
 
@@ -70,11 +70,11 @@ Wherare 是一个便于社团内同步开发进度、工作安排的小工具：
 go build -trimpath -o wherare ./cmd/wherare
 ```
 
-当前仓库也提供预编译产物（见 `dist/`，若存在）：
+预编译产物通过 GitHub Releases 发布：
 
-- `wherare-linux-amd64`
-- `wherare-windows-amd64.exe`
-- `wherare-darwin-amd64`（实验性）
+- 发布页：<https://github.com/xiaocaowill/Wherare/releases>
+- 推送 `v*` 标签会触发 [`.github/workflows/release.yml`](.github/workflows/release.yml)，自动构建并上传 Linux、Windows、macOS 的 amd64/arm64 二进制及 `SHA256SUMS`；
+- 本地执行 `make build-linux`、`make build-windows`、`make build-darwin` 会在 `dist/` 生成产物；`dist/` 已加入 `.gitignore`，不会提交到仓库。
 
 ### 2. 初始化并启动服务器
 
