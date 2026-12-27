@@ -1,0 +1,29 @@
+[Unit]
+Description=Wherare workgroup server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=wherare
+Group=wherare
+EnvironmentFile=-/etc/wherare/wherare.env
+ExecStart=/usr/local/bin/wherare server run --data /var/lib/wherare
+Restart=on-failure
+RestartSec=5
+StateDirectory=wherare
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/wherare
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

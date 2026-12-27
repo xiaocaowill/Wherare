@@ -1,0 +1,14 @@
+/.tools/
+/.cache/
+/.e2e/
+/dist/
+/bin/
+/.old-session-transcript.txt
+*.test
+*.out
+/wherare
+/wherare.exe
+*.db
+*.db-wal
+*.db-shm
+.env

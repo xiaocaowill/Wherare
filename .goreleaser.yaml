@@ -1,0 +1,46 @@
+version: 2
+
+project_name: wherare
+
+builds:
+  - id: wherare
+    main: ./cmd/wherare
+    binary: wherare
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - windows
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w
+      - -X wherare/internal/buildinfo.Version={{.Version}}
+      - -X wherare/internal/buildinfo.Commit={{.Commit}}
+      - -X wherare/internal/buildinfo.Date={{.Date}}
+
+archives:
+  - name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    formats:
+      - tar.gz
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+    files:
+      - README.md
+      - docs/*
+      - contrib/**/*
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
